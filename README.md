@@ -1,10 +1,10 @@
 # StreamLog
 
-Aplikacija za praćenje sadržaja (anime, serije, filmovi, igre) izgrađena kao Spring Boot 4 projekt s MVC sučeljem i REST API-jem.
+A content tracking application for anime, series, movies and games — built as a Spring Boot 4 project with an MVC interface and a REST API.
 
-## Tehnologije
+## Technologies
 
-| Komponenta | Verzija |
+| Component | Version |
 |---|---|
 | Java | 25 |
 | Spring Boot | 4.0.3 |
@@ -15,99 +15,99 @@ Aplikacija za praćenje sadržaja (anime, serije, filmovi, igre) izgrađena kao 
 | Auth0 Java JWT | 4.4.0 |
 | springdoc-openapi | 3.0.0 |
 
-## Pokretanje u IntelliJ IDEA
+## Running the Project in IntelliJ IDEA
 
-1. **Otvoriti projekt:** `File → Open` → odabrati mapu `streamlog`
-2. **SDK:** `File → Project Structure → SDK` → postaviti na **Java 25**
-3. **Maven:** IntelliJ će automatski preuzeti ovisnosti; ako ne, pokrenuti **Reload Maven Project**
-4. **Pokrenuti:** `StreamlogApplication.java` → desni klik → *Run*
-5. **Pristupiti:** [http://localhost:8080](http://localhost:8080)
+1. **Open the project:** `File → Open` → select the `streamlog` folder
+2. **SDK:** `File → Project Structure → SDK` → set to **Java 25**
+3. **Maven:** IntelliJ will automatically download dependencies; if not, run **Reload Maven Project**
+4. **Run:** `StreamlogApplication.java` → right-click → *Run*
+5. **Access:** [http://localhost:8080](http://localhost:8080)
 
-## Zadana korisnička računa (in-memory H2)
+## Default User Accounts (in-memory H2)
 
-| Korisnik | Lozinka | Uloga |
+| Username | Password | Role |
 |---|---|---|
-| `admin` | `admin123` | ADMIN — puno upravljanje |
-| `user` | `user123` | USER — samo pregled i pretraživanje |
+| `admin` | `admin123` | ADMIN — full management |
+| `user` | `user123` | USER — read and search only |
 
-## MVC sučelje
+## MVC Interface
 
-| URL | Opis | Pristup |
+| URL | Description | Access |
 |---|---|---|
-| `/` | Redirect na `/content` | — |
-| `/auth/login` | Prijavna forma | Javno |
-| `/auth/register` | Registracijska forma | Javno |
-| `/content` | Pregled i pretraživanje | USER + ADMIN |
-| `/content/{id}` | Detalji unosa | USER + ADMIN |
-| `/content/new` | Forma za novi unos | ADMIN |
-| `/content/edit/{id}` | Forma za uređivanje | ADMIN |
-| `/content/delete/{id}` | Brisanje (POST) | ADMIN |
+| `/` | Redirect to `/content` | — |
+| `/auth/login` | Login form | Public |
+| `/auth/register` | Registration form | Public |
+| `/content` | Browse and search | USER + ADMIN |
+| `/content/{id}` | Entry details | USER + ADMIN |
+| `/content/new` | New entry form | ADMIN |
+| `/content/edit/{id}` | Edit entry form | ADMIN |
+| `/content/delete/{id}` | Delete entry (POST) | ADMIN |
 
 ## REST API
 
-Baza URL-a: `/api`
+Base URL: `/api`
 
-### Autentifikacija
+### Authentication
 
-| Metoda | URL | Opis |
+| Method | URL | Description |
 |---|---|---|
-| `POST` | `/api/auth/login` | Prijava — vraća access + refresh token |
-| `POST` | `/api/auth/register` | Registracija novog korisnika |
-| `POST` | `/api/auth/refresh` | Obnova access tokena |
-| `POST` | `/api/auth/logout` | Opoziv refresh tokena |
+| `POST` | `/api/auth/login` | Login — returns access + refresh token |
+| `POST` | `/api/auth/register` | Register a new user account |
+| `POST` | `/api/auth/refresh` | Obtain a new access token |
+| `POST` | `/api/auth/logout` | Revoke the refresh token |
 
-### Sadržaj (zahtijeva Bearer token)
+### Content (requires Bearer token)
 
-| Metoda | URL | Opis | Uloga |
+| Method | URL | Description | Role |
 |---|---|---|---|
-| `GET` | `/api/content` | Svi unosi | USER + ADMIN |
-| `GET` | `/api/content/{id}` | Jedan unos | USER + ADMIN |
-| `GET` | `/api/content/search` | Pretraživanje (`query`, `type`, `status`, `genre`) | USER + ADMIN |
-| `POST` | `/api/content` | Novi unos | ADMIN |
-| `PUT` | `/api/content/{id}` | Ažuriranje unosa | ADMIN |
-| `DELETE` | `/api/content/{id}` | Brisanje unosa | ADMIN |
+| `GET` | `/api/content` | All entries | USER + ADMIN |
+| `GET` | `/api/content/{id}` | Single entry | USER + ADMIN |
+| `GET` | `/api/content/search` | Search (`query`, `type`, `status`, `genre`) | USER + ADMIN |
+| `POST` | `/api/content` | Create new entry | ADMIN |
+| `PUT` | `/api/content/{id}` | Update entry | ADMIN |
+| `DELETE` | `/api/content/{id}` | Delete entry | ADMIN |
 
-### Primjer: prijava i korištenje API-ja
+### Example: Login and API Usage
 
 ```bash
-# Prijava
+# Login
 curl -X POST http://localhost:8080/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"username":"admin","password":"admin123"}'
 
-# Dohvat sadržaja s access tokenom
+# Fetch content using the access token
 curl http://localhost:8080/api/content \
   -H "Authorization: Bearer <access_token>"
 ```
 
 ## Swagger UI
 
-Dostupan na: [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
+Available at: [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
 
-1. Pozvati `POST /api/auth/login` s `admin` / `admin123`
-2. Kopirati `accessToken` iz odgovora
-3. Kliknuti **Authorize** (gornji desni kut) → upisati token
-4. Koristiti sve zaštićene endpointe
+1. Call `POST /api/auth/login` with `admin` / `admin123`
+2. Copy the `accessToken` from the response
+3. Click **Authorize** (top right) → paste the token
+4. Use any of the secured endpoints
 
-## H2 konzola
+## H2 Console
 
 URL: [http://localhost:8080/h2-console](http://localhost:8080/h2-console)
 
-| Polje | Vrijednost |
+| Field | Value |
 |---|---|
 | JDBC URL | `jdbc:h2:mem:streamlogdb` |
 | Username | `sa` |
-| Password | *(prazno)* |
+| Password | *(leave blank)* |
 
-## Struktura projekta
+## Project Structure
 
 ```
 src/main/java/hr/algebra/streamlog/
 ├── StreamlogApplication.java
 ├── config/
-│   ├── DataInitializer.java      # Demo podaci
-│   ├── OpenApiConfig.java        # Swagger / OpenAPI konfiguracija
-│   └── SecurityConfig.java       # Dva filter chaina (API + MVC)
+│   ├── DataInitializer.java      # Sample data on startup
+│   ├── OpenApiConfig.java        # Swagger / OpenAPI configuration
+│   └── SecurityConfig.java       # Two filter chains (API + MVC)
 ├── controller/
 │   ├── mvc/
 │   │   ├── AuthMvcController.java
@@ -122,7 +122,7 @@ src/main/java/hr/algebra/streamlog/
 ├── entity/
 │   ├── ContentItem.java
 │   ├── RefreshToken.java
-│   └── User.java                  # Implementira UserDetails
+│   └── User.java                  # Implements UserDetails
 ├── enums/
 │   ├── ContentStatus.java
 │   ├── ContentType.java
